@@ -6,6 +6,7 @@ ksp = "2.3.16"
 composeVersion = "1.13.0"
 buildkonfigGradlePlugin = "0.24.1"
 structuredCoroutinesAnnotations = "1.2.2"
+ktorPersistentCache = "2.0.0-alpha02"
 
 androidx-room3 = "3.0.3"
 sqlite = "2.7.1"
@@ -90,6 +91,7 @@ sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sql
 
 buildkonfig-gradle-plugin = { module = "com.codingfeline.buildkonfig:buildkonfig-gradle-plugin", version.ref = "buildkonfigGradlePlugin" }
 structured-coroutines-annotations = { module = "io.github.santimattius:structured-coroutines-annotations", version.ref = "structuredCoroutinesAnnotations" }
+ktor-persistent-cache = { module = "io.github.santimattius:ktor-persistent-cache", version.ref = "ktorPersistentCache" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

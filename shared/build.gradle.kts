@@ -81,6 +81,8 @@ kotlin {
 
             implementation(libs.kermit)
             implementation(libs.structured.coroutines.annotations)
+
+            implementation(libs.ktor.persistent.cache)
         }
         androidMain.dependencies {
             api(libs.androidx.activity.compose)

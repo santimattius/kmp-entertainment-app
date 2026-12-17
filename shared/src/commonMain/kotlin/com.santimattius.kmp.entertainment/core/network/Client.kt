@@ -1,5 +1,8 @@
 package com.santimattius.kmp.entertainment.core.network
 
+import io.github.santimattius.persistent.cache.InternalPersistentCacheApi
+import io.github.santimattius.persistent.cache.OkioCacheFileSystem
+import io.github.santimattius.persistent.cache.PersistentCache
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
@@ -14,6 +17,7 @@ import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
+@OptIn(InternalPersistentCacheApi::class)
 internal fun ktorHttpClient(apiKey: String) = HttpClient {
 
     install(ContentNegotiation) {
@@ -27,6 +31,13 @@ internal fun ktorHttpClient(apiKey: String) = HttpClient {
     install(Logging) {
         logger = Logger.DEFAULT
         level = LogLevel.ALL
+    }
+
+    install(PersistentCache) {
+        directory = "http_cache"
+        maxSize = 10L * 1024 * 1024 // 10 MB
+        ttl = 60L * 60 * 1000       // 1 hour
+        fileSystem = OkioCacheFileSystem()
     }
 
     defaultRequest {
