@@ -1,40 +1,40 @@
 [versions]
 # AGP 9.x — Kotlin built-in; KMP usa com.android.kotlin.multiplatform.library en shared
-androidGradlePlugin = "9.3.2"
-kotlinVersion = "2.4.20"
-ksp = "2.3.12"
-composeVersion = "1.12.1"
-buildkonfigGradlePlugin = "0.21.2"
-structuredCoroutinesAnnotations = "1.1.0"
+androidGradlePlugin = "9.5.3"
+kotlinVersion = "2.5.0"
+ksp = "2.3.16"
+composeVersion = "1.13.0"
+buildkonfigGradlePlugin = "0.24.1"
+structuredCoroutinesAnnotations = "1.2.2"
 
-androidx-room = "2.8.4"
-androidx-room3 = "3.0.0-rc01"
-sqlite = "2.7.0"
+androidx-room3 = "3.0.3"
+sqlite = "2.7.1"
 
 activity-compose = "1.13.0"
-ui-tooling = "1.11.2"
-appcompat = "1.7.1"
+ui-tooling = "1.13.1"
+appcompat = "1.8.0"
 
-material3="1.9.0"
+material3="1.13.0"
 material="1.7.3"
 
-coil= "3.4.0"
-core-ktx = "1.19.1"
+coil= "3.7.0"
+core-ktx = "1.20.0"
 
 kotlinxCoroutinesAndroid = "1.11.0"
 
-ktorVersion = "3.6.0"
+ktorVersion = "3.6.3"
 
 koin = "4.2.2"
 
-androidx-navigation = "2.9.2"
+androidx-navigation = "2.10.0"
 androidx-lifecycle = "2.11.0"
-androidx-nav3 = "1.1.1"
-androidx-adaptive = "1.2.0"
+androidx-nav3 = "1.2.0"
+androidx-adaptive = "1.3.0"
 
-kermit = "2.1.0"
+kermit = "2.2.1"
 # Android SDK (acceso: libs.versions.android.compileSdk.get().toInt())
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 android-minSdk = "24"
 android-targetSdk = "37"
 
@@ -53,7 +53,6 @@ jetbrains-compose-components-resources = { group = "org.jetbrains.compose.compon
 jetbrains-compose-ui-tooling-preview = { group = "org.jetbrains.compose.ui", name = "ui-tooling-preview", version.ref = "composeVersion" }
 jetbrains-compose-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "material3" }
 jetbrains-compose-material-icons-extended = { group = "org.jetbrains.compose.material", name = "material-icons-extended", version.ref = "material" }
-
 
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 
@@ -85,8 +84,6 @@ androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navi
 androidx-nav3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "androidx-nav3" }
 androidx-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "androidx-adaptive" }
 
-androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "androidx-room" }
-androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "androidx-room" }
 androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "androidx-room3" }
 androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "androidx-room3" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
@@ -104,5 +101,4 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlinVersion" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeVersion" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-room = { id = "androidx.room", version.ref = "androidx-room" }
 room3 = { id = "androidx.room3", version.ref = "androidx-room3" }

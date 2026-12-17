@@ -1,5 +1,5 @@
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
-import org.jetbrains.kotlin.konan.properties.Properties
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -22,8 +22,12 @@ kotlin {
 
     android {
         namespace = "com.santimattius.kmp.entertainment.shared"
-        compileSdk = (findProperty("android.compileSdk") as String).toInt()
-        minSdk = (findProperty("android.minSdk") as String).toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
         androidResources { enable = true }
     }
 
@@ -101,11 +105,17 @@ kotlin {
 buildkonfig {
     packageName = "com.santimattius.kmp.entertainment"
     objectName = "BuildConfig"
-
     defaultConfigs {
-        buildConfigField(STRING, "apiKey", getLocalProperty("api_key"))
+        buildConfigField(STRING, "apiKey", localProperty("api_key").get())
     }
 }
+
+/** Reads [key] from the root `local.properties`; tracked as a configuration cache input. */
+fun Project.localProperty(key: String, fileName: String = "local.properties"): Provider<String> =
+    providers.fileContents(rootProject.layout.projectDirectory.file(fileName)).asText.map { text ->
+        Properties().apply { load(text.reader()) }.getProperty(key)
+            ?: error("'$key' not found in '$fileName'")
+    }
 
 dependencies {
     add("kspAndroid", libs.androidx.room3.compiler)
@@ -120,10 +130,4 @@ room3 {
 compose.resources {
     publicResClass = true
     generateResClass = always
-}
-
-fun Project.getLocalProperty(key: String, file: String = "local.properties"): String {
-    val p = Properties()
-    p.load(project.rootProject.file(file).reader())
-    return p.getProperty(key) ?: error("'$key' not found in '$file'")
 }
